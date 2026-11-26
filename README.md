@@ -60,6 +60,13 @@ docker run --rm -e FLUXER_TOKEN=... -v sokobot-data:/data sokobot
 `/data` holds one SQLite file: per-community prefixes and the players' saved boards. Mount a volume or they reset with
 the container.
 
+## Privacy
+
+The bot stores game state, scores and a community's prefix, keyed by numeric Fluxer user
+and community IDs. It does not store message contents, display names, avatars, emails or
+IP addresses. What exactly is kept, for how long, and how to have it deleted is described
+in [PRIVACY.md](PRIVACY.md).
+
 ## Tests
 
 ```sh
