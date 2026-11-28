@@ -37,14 +37,16 @@ public class InfoCommand : ModuleBase
 
     /// <summary>
     /// Bot-wide counters; "no database" should still render something readable. Fluxer
-    /// calls these groups communities, so the numbers do too.
+    /// calls these groups communities, so the numbers do too. The community count is the
+    /// live gateway one, not the ever-seen journal: a guild the bot left must not linger
+    /// in the number.
     /// </summary>
     private static string InfoNumbers()
     {
         var storage = GameStore.Storage;
         if (storage is null) return "no database — nothing is counted";
 
-        var communities = storage.GuildCount();
+        var communities = GameStore.LiveGuilds.Count;
         var players = storage.PlayerCount();
         var cleared = storage.TotalCleared();
 

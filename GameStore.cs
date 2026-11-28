@@ -27,4 +27,7 @@ public static class GameStore
 
     /// <summary>Set once at startup; a null Storage means "play without saving".</summary>
     public static Storage? Storage { get; set; }
+
+    /// <summary>The guilds the bot is in right now, fed by the gateway events.</summary>
+    public static GuildTracker LiveGuilds { get; } = new();
 }

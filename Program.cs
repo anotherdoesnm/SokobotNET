@@ -37,14 +37,22 @@ public class Program
         // command, so follow the gateway's own guild events.
         client.Gateway.GuildAvailable += async (guild) =>
         {
-            try { GameStore.Storage?.RecordGuild(guild.Id); }
+            try { GameStore.Storage?.RecordGuild(guild.Id); GameStore.LiveGuilds.Add(guild.Id); }
             catch (Exception error) { Console.Error.WriteLine($"[sokobot] guild event failed: {error}"); }
         };
 
         client.Gateway.GuildJoined += async (guild) =>
         {
-            try { GameStore.Storage?.RecordGuild(guild.Id); }
+            try { GameStore.Storage?.RecordGuild(guild.Id); GameStore.LiveGuilds.Add(guild.Id); }
             catch (Exception error) { Console.Error.WriteLine($"[sokobot] guild event failed: {error}"); }
+        };
+
+        // A guild going down arrives as GuildUnavailable and keeps its slot; only this
+        // event means the bot was actually removed.
+        client.Gateway.GuildLeft += async (guild) =>
+        {
+            try { GameStore.LiveGuilds.Remove(guild.Id); }
+            catch (Exception error) { Console.Error.WriteLine($"[sokobot] guild left event failed: {error}"); }
         };
 
         var commands = new CommandService();
